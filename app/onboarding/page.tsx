@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { createClient } from "@/lib/supabase/client";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 const types=["Co-founder","Collaborator","Project partner","Study partner","Mentor","Creator","Designer","Developer","Marketer","Freelancer","Teammate","Networking"];
 const skillOptions=["Product","UI/UX","Figma","React","Next.js","Python","AI / ML","Data","Marketing","Writing","Research","Video","Strategy","Finance","Operations"];
