@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase.from("messages").select("*").eq("conversation_id", conversationId).order("created_at", { ascending: true }).limit(300);
     if (error) return fail(error.message); return ok(data);
   }
-  const tableMap: Record<string,string> = { intents:"intents", pulls:"pull_requests", connections:"connections", conversations:"conversations", meetings:"meetings", notifications:"notifications" };
+  const tableMap: Record<string,string> = { intents:"intents", pulls:"pull_requests", connections:"connections", conversations:"conversations", meetings:"meetings", notifications:"notifications", blocks:"blocks" };
   const table = resource ? tableMap[resource] : undefined;
   if (!table) return fail("Unknown resource",404);
   let query = supabase.from(table).select("*");
@@ -44,6 +44,7 @@ export async function GET(request: NextRequest) {
   if (resource === "conversations") query = query.or(`user_a.eq.${user.id},user_b.eq.${user.id}`).order("updated_at",{ascending:false});
   if (resource === "meetings") query = query.or(`proposer_id.eq.${user.id},recipient_id.eq.${user.id}`).order("scheduled_at",{ascending:true});
   if (resource === "notifications") query = query.eq("user_id",user.id).order("created_at",{ascending:false}).limit(50);
+  if (resource === "blocks") query = query.eq("blocker_id",user.id).order("created_at",{ascending:false});
   const { data, error } = await query; if (error) return fail(error.message);
   if (resource === "conversations" && data?.length) {
     const ids = data.map((c:any)=>c.id);
@@ -163,6 +164,7 @@ export async function DELETE(request: NextRequest) {
   const auth=await requireUser();if(!auth.user)return auth.response!;
   const {supabase,user}=auth;const resource=request.nextUrl.searchParams.get("resource");const id=request.nextUrl.searchParams.get("id");const {data:allowed,error:limitError}=await supabase.rpc("consume_rate_limit",{p_bucket:"platform_mutations",p_limit:90,p_window_seconds:60});if(limitError)return fail("Rate limit service unavailable.",503);if(!allowed)return fail("Too many requests. Please wait a minute and try again.",429);
   if(resource==="intents"&&id){const {error}=await supabase.from("intents").delete().eq("id",id).eq("user_id",user.id);if(error)return fail(error.message);return ok({deleted:true});}
+  if(resource==="blocks"&&id){const {error}=await supabase.from("blocks").delete().eq("blocker_id",user.id).eq("blocked_id",id);if(error)return fail(error.message);return ok({unblocked:true});}
   if(resource==="connections"&&id){
     const {data:connection}=await supabase.from("connections").select("user_a,user_b").eq("id",id).maybeSingle();
     const {error}=await supabase.from("connections").delete().eq("id",id);if(error)return fail(error.message);
