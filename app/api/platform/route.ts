@@ -145,6 +145,7 @@ export async function PATCH(request: NextRequest) {
     const {data,error}=await supabase.from("meetings").update(allowed).eq("id",id).or(`proposer_id.eq.${user.id},recipient_id.eq.${user.id}`).select().single();if(error)return fail(error.message);
     const recipient=data.proposer_id===user.id?data.recipient_id:data.proposer_id;
     if(data.status==="accepted"||data.status==="declined")await supabase.from("notifications").insert({user_id:recipient,actor_id:user.id,type:data.status==="accepted"?"meeting_accepted":"meeting_declined",title:data.status==="accepted"?"Quick Meet accepted":"Quick Meet declined",body:"Your meeting request was updated.",entity_id:data.id});
+    else if(values.scheduled_at)await supabase.from("notifications").insert({user_id:recipient,actor_id:user.id,type:"meeting_proposed",title:"Quick Meet rescheduled",body:"A Quick Meet proposal has a new time.",entity_id:data.id});
     return ok(data);
   }
   if(resource==="notifications"){
