@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./product.css";
 export const metadata: Metadata = {
  title: {default:"Pull — Find People, Not Profiles.",template:"%s · Pull"},
  description:"Find the people your next move needs. Discover collaborators, co-founders, project partners and people aligned with your intent.",
