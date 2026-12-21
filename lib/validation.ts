@@ -7,7 +7,7 @@ export const profileSchema = z.object({
   can_offer: z.array(z.string().max(40)).max(20).optional(), looking_for: z.array(z.string().max(40)).max(20).optional(),
   connection_types: z.array(z.string().max(40)).max(20).optional(), availability: z.string().max(80).optional(),
   meeting_preference: z.enum(["Remote","In person","Either"]).optional(), portfolio_url: z.string().url().or(z.literal("")).optional(),
-  is_onboarded: z.boolean().optional(),
+  is_onboarded: z.boolean().optional(), is_discoverable: z.boolean().optional(),
 });
 export const intentSchema = z.object({
   title: z.string().trim().min(3).max(100), description: z.string().max(1200).optional(),
