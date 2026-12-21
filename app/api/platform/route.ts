@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
   if (resource === "profile") {
     const result = profileSchema.safeParse(body); if (!result.success) return fail(result.error.issues[0]?.message ?? "Invalid profile");
     const { data,error } = await supabase.from("profiles").upsert({ ...result.data,id:user.id }).select().single();
-    if (error) return fail(error.message); return ok(data);
+    if (error) return fail(error.message); if(result.data.is_onboarded) await supabase.from("analytics_events").insert({user_id:user.id,event_name:"onboarding_completed"}); return ok(data);
   }
   if (resource === "intents") {
     const result = intentSchema.safeParse(body); if (!result.success) return fail(result.error.issues[0]?.message ?? "Invalid intent");
