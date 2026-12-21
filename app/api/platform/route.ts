@@ -19,9 +19,11 @@ export async function GET(request: NextRequest) {
     if (error) return fail(error.message, 400); return ok(data);
   }
   if (resource === "people") {
-    let query = supabase.from("profiles").select("id,username,full_name,avatar_url,bio,location,organization,role,skills,interests,industries,can_offer,looking_for,connection_types,availability,meeting_preference").eq("is_onboarded", true).neq("id", user.id).limit(60);
-    if (q) { const safeQ = q.replace(/[^a-zA-Z0-9 _.-]/g, "").slice(0, 80); if (safeQ) query = query.or(`full_name.ilike.%${safeQ}%,username.ilike.%${safeQ}%,role.ilike.%${safeQ}%,bio.ilike.%${safeQ}%`); }
-    const { data, error } = await query; if (error) return fail(error.message);
+    const safeQ = q.replace(/[^a-zA-Z0-9 _.-]/g, "").slice(0, 80);
+    let data: any[] | null = null; let error: any = null;
+    if (safeQ) { const result = await supabase.rpc("search_people", { search_term: safeQ }); data = result.data; error = result.error; }
+    else { const result = await supabase.from("profiles").select("id,username,full_name,avatar_url,bio,location,organization,role,skills,interests,industries,can_offer,looking_for,connection_types,availability,meeting_preference").eq("is_onboarded", true).neq("id", user.id).limit(60); data = result.data; error = result.error; }
+    if (error) return fail(error.message);
     const { data: intent } = await supabase.from("intents").select("*").eq("user_id", user.id).eq("is_active", true).eq("status", "active").maybeSingle();
     const people = (data ?? []).map(p => ({ ...p, ...(intent ? scoreMatch(p, intent) : { score: null, reasons: [] }) })).sort((a,b)=>(b.score ?? 0)-(a.score ?? 0));
     return ok(people);
