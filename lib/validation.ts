@@ -1,7 +1,7 @@
 import { z } from "zod";
 export const profileSchema = z.object({
   full_name: z.string().trim().min(2).max(80), username: z.string().trim().toLowerCase().regex(/^[a-z0-9_]{3,24}$/),
-  bio: z.string().max(500).optional(), location: z.string().max(120).optional(), organization: z.string().max(120).optional(),
+  bio: z.string().max(500).optional(), avatar_url: z.string().url().or(z.literal("")).optional(), location: z.string().max(120).optional(), organization: z.string().max(120).optional(),
   role: z.string().max(100).optional(), skills: z.array(z.string().max(40)).max(30).optional(),
   interests: z.array(z.string().max(40)).max(30).optional(), industries: z.array(z.string().max(40)).max(20).optional(),
   can_offer: z.array(z.string().max(40)).max(20).optional(), looking_for: z.array(z.string().max(40)).max(20).optional(),
