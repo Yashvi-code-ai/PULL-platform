@@ -11,6 +11,7 @@ const people=[
 async function main(){
 for(const p of people){let userId:string|undefined;const {data:listed}=await supabase.auth.admin.listUsers({page:1,perPage:1000});userId=listed.users.find(u=>u.email===p.email)?.id;
  if(!userId){const {data,error}=await supabase.auth.admin.createUser({email:p.email,password,email_confirm:true,user_metadata:{full_name:p.full_name,username:p.username}});if(error)throw error;userId=data.user.id;}
+ if(!userId)throw new Error("Could not resolve demo user ID.");
  const {email: _email, ...profile}=p; const {error}=await supabase.from("profiles").upsert({...profile,id:userId,is_onboarded:true});if(error)throw error;
  const title=p.role.includes("Designer")?"Looking for a builder to collaborate on a product idea":p.role.includes("Developer")?"Looking for a product designer for a weekend build":p.role.includes("AI")?"Looking for people exploring practical AI projects":"Looking for early-stage teams who need a growth partner";
  const {data:intent}=await supabase.from("intents").select("id").eq("user_id",userId).limit(1).maybeSingle();
