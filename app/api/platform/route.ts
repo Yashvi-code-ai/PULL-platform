@@ -100,6 +100,11 @@ export async function POST(request: NextRequest) {
     await supabase.from("notifications").insert({user_id:result.data.recipient_id,actor_id:user.id,type:"meeting_proposed",title:"Quick Meet proposed",body:"Someone would like to schedule a quick meet.",entity_id:data.id});
     await supabase.from("analytics_events").insert({user_id:user.id,event_name:"meet_proposed"});return ok(data,201);
   }
+  if(resource==="passes"){
+    if(typeof body.passed_user_id!=="string")return fail("Profile to pass is required.");
+    const {error}=await supabase.from("passes").upsert({user_id:user.id,passed_user_id:body.passed_user_id});
+    if(error)return fail(error.message);return ok({passed:true},201);
+  }
   if(resource==="reports"){
     const {data,error}=await supabase.from("reports").insert({reporter_id:user.id,reported_id:body.reported_id,reason:body.reason,details:body.details??""}).select().single();
     if(error)return fail(error.message);return ok(data,201);
