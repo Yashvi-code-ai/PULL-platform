@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ArrowRight, Bell, Check, CheckCheck, ChevronDown, Compass, Home, LogOut, MessageCircle, Plus, Search, Settings, Shield, Sparkles, UserRound, Users, Video, X, CalendarClock, Send, SlidersHorizontal, Trash2, Flag, Ban, CircleHelp } from "lucide-react";
-import "./product.css";
 
 type Profile={id:string;username:string;full_name:string;avatar_url?:string;bio:string;location:string;organization:string;role:string;skills:string[];interests:string[];industries:string[];can_offer:string[];looking_for:string[];connection_types:string[];availability:string;meeting_preference:string;is_onboarded:boolean};
 type Intent={id:string;title:string;description:string;person_needed:string;skills:string[];category:string;location_preference:string;meeting_preference:string;status:string;is_active:boolean};
