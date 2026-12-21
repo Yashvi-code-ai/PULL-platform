@@ -8,6 +8,7 @@ const people=[
  {email:"kabir@pull.demo",username:"kabirsingh",full_name:"Kabir Singh",role:"AI / ML Engineer",location:"Dehradun, India",organization:"University",bio:"Exploring machine learning and human-centred applications of AI.",skills:["Python","Machine Learning","Data"],interests:["AI","Research","Education"],can_offer:["ML prototyping","Data analysis"],looking_for:["Project partner","Mentor"],connection_types:["Collaborator","Mentor"],availability:"Flexible",meeting_preference:"Either"},
  {email:"ananya@pull.demo",username:"ananyagupta",full_name:"Ananya Gupta",role:"Growth & Marketing",location:"Mumbai, India",organization:"Creator",bio:"Helping early teams understand their audience and tell better stories.",skills:["Marketing","Writing","Strategy"],interests:["Creator economy","Startups","Media"],can_offer:["Growth strategy","Content"],looking_for:["Founder","Designer"],connection_types:["Collaborator","Networking"],availability:"Weekends",meeting_preference:"Remote"},
 ];
+async function main(){
 for(const p of people){let userId:string|undefined;const {data:listed}=await supabase.auth.admin.listUsers({page:1,perPage:1000});userId=listed.users.find(u=>u.email===p.email)?.id;
  if(!userId){const {data,error}=await supabase.auth.admin.createUser({email:p.email,password,email_confirm:true,user_metadata:{full_name:p.full_name,username:p.username}});if(error)throw error;userId=data.user.id;}
  const {email: _email, ...profile}=p; const {error}=await supabase.from("profiles").upsert({...profile,id:userId,is_onboarded:true});if(error)throw error;
@@ -17,3 +18,5 @@ for(const p of people){let userId:string|undefined;const {data:listed}=await sup
  console.log("Seeded",p.email);
 }
 console.log("Demo users seeded. Sign in with their email and PULL_DEMO_PASSWORD.");
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
