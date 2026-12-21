@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
   }
   if (resource === "people") {
     let query = supabase.from("profiles").select("id,username,full_name,avatar_url,bio,location,organization,role,skills,interests,industries,can_offer,looking_for,connection_types,availability,meeting_preference").eq("is_onboarded", true).neq("id", user.id).limit(60);
-    if (q) query = query.or(`full_name.ilike.%${q}%,username.ilike.%${q}%,role.ilike.%${q}%,bio.ilike.%${q}%`);
+    if (q) { const safeQ = q.replace(/[^a-zA-Z0-9 _.-]/g, "").slice(0, 80); if (safeQ) query = query.or(`full_name.ilike.%${safeQ}%,username.ilike.%${safeQ}%,role.ilike.%${safeQ}%,bio.ilike.%${safeQ}%`); }
     const { data, error } = await query; if (error) return fail(error.message);
     const { data: intent } = await supabase.from("intents").select("*").eq("user_id", user.id).eq("is_active", true).eq("status", "active").maybeSingle();
     const people = (data ?? []).map(p => ({ ...p, ...(intent ? scoreMatch(p, intent) : { score: null, reasons: [] }) })).sort((a,b)=>(b.score ?? 0)-(a.score ?? 0));
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
     if(!body.blocked_id)return fail("Blocked user is required.");
     const {error}=await supabase.from("blocks").insert({blocker_id:user.id,blocked_id:body.blocked_id});
     if(error)return fail(error.message);
-    await supabase.from("connections").delete().or(`and(user_a.eq.${user.id},user_b.eq.${body.blocked_id}),and(user_a.eq.${body.blocked_id},user_b.eq.${user.id})`);
+    const [a,b]=[user.id,String(body.blocked_id)].sort();\n    await supabase.from("connections").delete().eq("user_a",a).eq("user_b",b);\n    await supabase.from("conversations").delete().eq("user_a",a).eq("user_b",b);
     return ok({blocked:true},201);
   }
   return fail("Unknown resource",404);
