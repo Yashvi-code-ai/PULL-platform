@@ -54,6 +54,8 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const auth = await requireUser(); if (!auth.user) return auth.response!;
   const { supabase, user } = auth; const resource = request.nextUrl.searchParams.get("resource");
+  const { data: allowed, error: limitError } = await supabase.rpc("consume_rate_limit", { p_bucket: "platform_mutations", p_limit: 90, p_window_seconds: 60 });
+  if (limitError) return fail("Rate limit service unavailable.", 503); if (!allowed) return fail("Too many requests. Please wait a minute and try again.", 429);
   const body = await parse(request); if (!body) return fail("Invalid JSON body");
   if (resource === "profile") {
     const result = profileSchema.safeParse(body); if (!result.success) return fail(result.error.issues[0]?.message ?? "Invalid profile");
@@ -114,7 +116,7 @@ export async function POST(request: NextRequest) {
 
 export async function PATCH(request: NextRequest) {
   const auth=await requireUser();if(!auth.user)return auth.response!;
-  const {supabase,user}=auth;const resource=request.nextUrl.searchParams.get("resource");const body=await parse(request);if(!body)return fail("Invalid JSON body");
+  const {supabase,user}=auth;const resource=request.nextUrl.searchParams.get("resource");const {data:allowed,error:limitError}=await supabase.rpc("consume_rate_limit",{p_bucket:"platform_mutations",p_limit:90,p_window_seconds:60});if(limitError)return fail("Rate limit service unavailable.",503);if(!allowed)return fail("Too many requests. Please wait a minute and try again.",429);const body=await parse(request);if(!body)return fail("Invalid JSON body");
   if(resource==="profile"){
     const result=profileSchema.partial().safeParse(body);if(!result.success)return fail(result.error.issues[0]?.message??"Invalid profile");
     const {data,error}=await supabase.from("profiles").update(result.data).eq("id",user.id).select().single();if(error)return fail(error.message);return ok(data);
@@ -152,7 +154,7 @@ export async function PATCH(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   const auth=await requireUser();if(!auth.user)return auth.response!;
-  const {supabase,user}=auth;const resource=request.nextUrl.searchParams.get("resource");const id=request.nextUrl.searchParams.get("id");
+  const {supabase,user}=auth;const resource=request.nextUrl.searchParams.get("resource");const id=request.nextUrl.searchParams.get("id");const {data:allowed,error:limitError}=await supabase.rpc("consume_rate_limit",{p_bucket:"platform_mutations",p_limit:90,p_window_seconds:60});if(limitError)return fail("Rate limit service unavailable.",503);if(!allowed)return fail("Too many requests. Please wait a minute and try again.",429);
   if(resource==="intents"&&id){const {error}=await supabase.from("intents").delete().eq("id",id).eq("user_id",user.id);if(error)return fail(error.message);return ok({deleted:true});}
   if(resource==="connections"&&id){
     const {data:connection}=await supabase.from("connections").select("user_a,user_b").eq("id",id).maybeSingle();
