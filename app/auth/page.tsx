@@ -7,7 +7,7 @@ import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, Sparkles } from "lucide-rea
 
 export default function AuthPage(){
  const router=useRouter();const params=useSearchParams();const next=params.get("next")||"/onboarding";
- const [mode,setMode]=useState<"login"|"signup"|"reset">("signup");const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [name,setName]=useState("");const [show,setShow]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [notice,setNotice]=useState("");
+ const [mode,setMode]=useState<"login"|"signup"|"reset">(params.get("mode")==="login"?"login":"signup");const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [name,setName]=useState("");const [show,setShow]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [notice,setNotice]=useState("");
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");setNotice("");try{const supabase=createClient();
   if(mode==="reset"){const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:`${location.origin}/auth/callback?next=/auth/reset`});if(error)throw error;setNotice("Password reset link sent. Check your inbox.");return;}
   if(mode==="signup"){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)throw error;if(data.session)router.push(next);else setNotice("Check your email to confirm your account, then sign in.");}
