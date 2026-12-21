@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
   }
   if(resource==="passes"){
     if(typeof body.passed_user_id!=="string")return fail("Profile to pass is required.");
-    const {error}=await supabase.from("passes").upsert({user_id:user.id,passed_user_id:body.passed_user_id});
+    const {error}=await supabase.from("passes").insert({user_id:user.id,passed_user_id:body.passed_user_id});
     if(error)return fail(error.message);return ok({passed:true},201);
   }
   if(resource==="reports"){
