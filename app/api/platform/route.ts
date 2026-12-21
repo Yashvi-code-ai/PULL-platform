@@ -104,7 +104,9 @@ export async function POST(request: NextRequest) {
     if(!body.blocked_id)return fail("Blocked user is required.");
     const {error}=await supabase.from("blocks").insert({blocker_id:user.id,blocked_id:body.blocked_id});
     if(error)return fail(error.message);
-    const [a,b]=[user.id,String(body.blocked_id)].sort();\n    await supabase.from("connections").delete().eq("user_a",a).eq("user_b",b);\n    await supabase.from("conversations").delete().eq("user_a",a).eq("user_b",b);
+    const [a,b]=[user.id,String(body.blocked_id)].sort();
+    await supabase.from("connections").delete().eq("user_a",a).eq("user_b",b);
+    await supabase.from("conversations").delete().eq("user_a",a).eq("user_b",b);
     return ok({blocked:true},201);
   }
   return fail("Unknown resource",404);
