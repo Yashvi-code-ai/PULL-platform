@@ -26,6 +26,12 @@ export async function GET(request: NextRequest) {
     const people = (data ?? []).map(p => ({ ...p, ...(intent ? scoreMatch(p, intent) : { score: null, reasons: [] }) })).sort((a,b)=>(b.score ?? 0)-(a.score ?? 0));
     return ok(people);
   }
+  if (resource === "messages") {
+    const conversationId = request.nextUrl.searchParams.get("conversation_id");
+    if (!conversationId) return fail("Conversation id is required.");
+    const { data, error } = await supabase.from("messages").select("*").eq("conversation_id", conversationId).order("created_at", { ascending: true }).limit(300);
+    if (error) return fail(error.message); return ok(data);
+  }
   const tableMap: Record<string,string> = { intents:"intents", pulls:"pull_requests", connections:"connections", conversations:"conversations", meetings:"meetings", notifications:"notifications" };
   const table = resource ? tableMap[resource] : undefined;
   if (!table) return fail("Unknown resource",404);
