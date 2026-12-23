@@ -256,3 +256,41 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .why-section h2{font-size:29px}
  .auth-aside{min-height:225px}
 }
+
+
+/* PULL motion direction — dimensional, calm and purposeful. */
+.landing{position:relative;isolation:isolate}
+.landing-hero{position:relative;isolation:isolate}
+.landing-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:620px;height:620px;right:-130px;top:-85px;border-radius:50%;background:radial-gradient(circle at 35% 32%,rgba(204,239,171,.88),rgba(172,207,143,.35) 24%,rgba(217,226,203,.16) 46%,transparent 70%);filter:blur(8px);animation:pull-orb-drift 13s ease-in-out infinite alternate}
+.landing-hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:440px;height:440px;right:7%;top:4%;border-radius:50%;border:1px solid rgba(131,158,107,.17);box-shadow:inset 0 0 55px rgba(170,202,142,.12),0 0 70px rgba(170,202,142,.09);transform-style:preserve-3d;animation:pull-orb-turn 24s linear infinite}
+.hero-visual{perspective:1000px}
+.intent-preview{transform:rotateY(-7deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease}
+.hero-visual:hover .intent-preview{transform:rotateY(0) rotateX(0) translateY(-7px);box-shadow:0 34px 85px rgba(32,40,29,.13)}
+.hero-copy h1 em,.section-intro h2 em,.landing-quick h2 em,.why-section h2 em{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.12em;letter-spacing:-.035em}
+.hero-proof{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hero-proof-arrow{display:inline-flex;align-items:center;gap:7px;color:#718b58;font-weight:700}
+.hero-proof-arrow svg{animation:pull-arrow-nudge 1.8s ease-in-out infinite}
+.hero-primary,.nav-cta,.auth-submit,.primary-action,.settings-list button{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,background-color .2s ease,border-color .2s ease}
+.hero-primary:hover,.nav-cta:hover,.auth-submit:hover,.primary-action:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 13px 28px rgba(113,151,78,.22)}
+.hero-secondary:hover{transform:translateX(4px)}
+.how-grid article,.why-grid div,.discovery-card,.connection-card,.settings-list button{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .2s ease}
+.how-grid article:hover,.why-grid div:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(32,40,29,.07);border-color:#d6e1cb}
+.settings-appearance{margin:24px 0 22px;padding:23px;border:1px solid #e5e9df;border-radius:15px;background:linear-gradient(135deg,#fff 0%,#f6f8f1 100%);box-shadow:0 8px 24px rgba(32,40,29,.035)}
+.settings-appearance-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:14px}
+.settings-appearance-heading>svg{color:#79965f}
+.settings-appearance-heading h2{font:700 18px Manrope;letter-spacing:-.5px;margin:8px 0 5px}
+.settings-appearance-heading p{font-size:11px;color:#81877c;margin:0}
+.settings-preference{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid #e9ece5;cursor:pointer}
+.settings-preference b{display:block;font-size:12px;color:#30372d}
+.settings-preference small{display:block;font-size:10px;color:#858b80;line-height:1.55;margin-top:4px;max-width:460px}
+.settings-preference input{appearance:none;width:38px;height:22px;flex:0 0 38px;border-radius:20px;background:#d9ded3;position:relative;cursor:pointer;transition:background .2s ease}
+.settings-preference input::after{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .2s ease}
+.settings-preference input:checked{background:#91b875}
+.settings-preference input:checked::after{transform:translateX(16px)}
+html[data-pull-motion="false"] *,html[data-pull-motion="false"] *::before,html[data-pull-motion="false"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-pull-editorial="false"] .hero-copy h1 em,html[data-pull-editorial="false"] .section-intro h2 em,html[data-pull-editorial="false"] .landing-quick h2 em,html[data-pull-editorial="false"] .why-section h2 em{font-family:inherit;font-size:inherit;font-weight:inherit}
+@keyframes pull-orb-drift{0%{transform:translate3d(0,0,0) scale(.96)}100%{transform:translate3d(-28px,24px,0) scale(1.06)}}
+@keyframes pull-orb-turn{0%{transform:rotateX(63deg) rotateZ(0deg) scaleY(.82)}100%{transform:rotateX(63deg) rotateZ(360deg) scaleY(.82)}}
+@keyframes pull-arrow-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@media(max-width:700px){.landing-hero::before{width:390px;height:390px;right:-190px;top:80px}.landing-hero::after{width:300px;height:300px;right:-40px;top:15%}.intent-preview{transform:none}.hero-proof-arrow{font-size:10px}.settings-appearance{padding:18px}}
+@media(prefers-reduced-motion:reduce){.landing-hero::before,.landing-hero::after,.hero-proof-arrow svg{animation:none!important}.intent-preview{transform:none!important}}
