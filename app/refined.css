@@ -294,3 +294,20 @@ html[data-pull-editorial="false"] .hero-copy h1 em,html[data-pull-editorial="fal
 @keyframes pull-arrow-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 @media(max-width:700px){.landing-hero::before{width:390px;height:390px;right:-190px;top:80px}.landing-hero::after{width:300px;height:300px;right:-40px;top:15%}.intent-preview{transform:none}.hero-proof-arrow{font-size:10px}.settings-appearance{padding:18px}}
 @media(prefers-reduced-motion:reduce){.landing-hero::before,.landing-hero::after,.hero-proof-arrow svg{animation:none!important}.intent-preview{transform:none!important}}
+
+
+/* Final interaction pass: deliberate cues and user-controlled workspace density. */
+.pull-guide-cue{display:inline-flex;align-items:center;gap:7px;margin-top:13px;color:#7b9168;font-size:10px;font-weight:600;letter-spacing:.01em}
+.pull-guide-cue svg{flex:none;animation:pull-arrow-nudge 2.2s ease-in-out infinite}
+.home-intent{position:relative;overflow:hidden}
+.home-intent::after{content:"";position:absolute;right:-75px;top:-110px;width:260px;height:260px;border:1px solid rgba(211,235,190,.12);border-radius:50%;box-shadow:0 0 0 24px rgba(211,235,190,.025),0 0 0 48px rgba(211,235,190,.018);pointer-events:none}
+.pull-content{transition:padding .25s ease}
+html[data-pull-compact="true"] .pull-content{padding-top:28px}
+html[data-pull-compact="true"] .home-summary{gap:9px;margin-bottom:26px}
+html[data-pull-compact="true"] .home-summary>div{padding:14px 16px}
+html[data-pull-compact="true"] .people-grid{gap:10px}
+html[data-pull-compact="true"] .discovery-card,html[data-pull-compact="true"] .connection-card{padding:14px}
+html[data-pull-guides="false"] .pull-guide-cue{display:none!important}
+.primary-action,.nav-cta,.hero-primary,.auth-submit,.settings-list button,.discovery-actions button{will-change:transform}
+.primary-action:active,.nav-cta:active,.hero-primary:active,.auth-submit:active{transform:translateY(0) scale(.985)}
+@media(hover:none){.primary-action:hover,.nav-cta:hover,.hero-primary:hover,.auth-submit:hover{transform:none;box-shadow:none}}
