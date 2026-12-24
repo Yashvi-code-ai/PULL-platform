@@ -46,3 +46,75 @@
 @media(max-width:1050px){.landing-hero{grid-template-columns:minmax(0,.85fr) minmax(400px,1.15fr);gap:8px}.hero-visual.pull-collage{height:500px}.collage-photo{padding:6px}.photo-one{width:135px;height:165px}.photo-two{width:150px;height:125px}.photo-three{width:135px;height:165px}.photo-four{width:135px;height:145px}.photo-five{width:150px;height:132px}.photo-six{width:125px;height:150px}}
 @media(max-width:760px){.landing-hero{display:flex;flex-direction:column;align-items:stretch;padding:48px 18px 58px;gap:12px}.landing-hero::before{inset:0 0 8px}.hero-copy{padding:0 5px}.hero-visual.pull-collage{height:430px;margin:0 -4px}.collage-word{font-size:clamp(110px,30vw,190px)}.photo-one{left:3%;top:8%;width:116px;height:145px}.photo-two{left:37%;top:1%;width:128px;height:108px}.photo-three{right:1%;top:13%;width:112px;height:140px}.photo-four{left:8%;bottom:4%;width:115px;height:130px}.photo-five{left:39%;bottom:0;width:130px;height:112px}.photo-six{right:2%;bottom:7%;width:105px;height:128px}.collage-sticker{font-size:7px;padding:8px 9px}.sticker-top{right:0;top:0}.sticker-bottom{left:0;bottom:-4px}}
 @media(prefers-reduced-motion:reduce){.collage-photo{transition:none!important}.pull-collage:hover .collage-photo{transform:none!important}}
+
+/* Art-directed Sparrow-inspired collage refinement */
+.landing-hero{
+  max-width:1360px;
+  min-height:700px;
+  padding:58px 42px 76px;
+  grid-template-columns:minmax(0,.94fr) minmax(500px,1.06fr);
+  gap:22px;
+}
+.landing-hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  width:auto;height:auto;
+  border-radius:0;
+  background:#d5e5eb;
+  opacity:1;
+  filter:none;
+  animation:none;
+}
+.landing-hero::after{display:none}
+.hero-copy{z-index:3;max-width:590px;padding-left:8px}
+.hero-copy h1{font-size:clamp(53px,5.5vw,72px);letter-spacing:-4px}
+.hero-copy>p{color:#5f6c70}
+.hero-visual.pull-collage{height:570px;min-width:0;perspective:1450px}
+.collage-word{
+  font-size:clamp(170px,19vw,275px);
+  letter-spacing:-.11em;
+  top:49%;
+  color:#101312;
+  text-shadow:0 2px 0 rgba(255,255,255,.08);
+}
+.collage-photo{
+  padding:6px 6px 7px;
+  box-shadow:0 22px 38px rgba(21,39,47,.2),0 3px 8px rgba(21,39,47,.12);
+  border:1px solid rgba(255,255,255,.72);
+}
+.collage-photo img{filter:saturate(.96) contrast(1.025)}
+.photo-one{width:158px;height:188px;left:2%;top:8%;transform:rotate(-8deg) translateZ(35px)}
+.photo-two{width:178px;height:148px;left:36%;top:0;transform:rotate(4deg) translateZ(75px)}
+.photo-three{width:155px;height:190px;right:1%;top:14%;transform:rotate(7deg) translateZ(55px)}
+.photo-four{width:155px;height:170px;left:10%;bottom:3%;transform:rotate(5deg) translateZ(85px)}
+.photo-five{width:178px;height:153px;left:42%;bottom:0;transform:rotate(-5deg) translateZ(100px)}
+.photo-six{width:145px;height:175px;right:4%;bottom:7%;transform:rotate(-7deg) translateZ(65px)}
+.collage-sticker{box-shadow:0 12px 28px rgba(21,39,47,.15)}
+.sticker-top{right:2%;top:1%}
+.sticker-bottom{left:0;bottom:0}
+@media(max-width:1050px){
+ .landing-hero{grid-template-columns:minmax(0,.88fr) minmax(410px,1.12fr);gap:8px}
+ .hero-visual.pull-collage{height:520px}
+ .collage-word{font-size:clamp(155px,20vw,230px)}
+}
+@media(max-width:760px){
+ .landing-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:48px 18px 48px;gap:14px}
+ .landing-hero::before{inset:0}
+ .hero-copy{padding:0 5px}
+ .hero-copy h1{font-size:clamp(45px,11.8vw,62px);letter-spacing:-3px}
+ .hero-visual.pull-collage{height:430px;margin:0 -4px}
+ .collage-word{font-size:clamp(118px,30vw,185px);top:49%}
+ .photo-one{left:3%;top:8%;width:112px;height:140px}
+ .photo-two{left:37%;top:1%;width:126px;height:106px}
+ .photo-three{right:1%;top:13%;width:110px;height:137px}
+ .photo-four{left:8%;bottom:4%;width:112px;height:127px}
+ .photo-five{left:39%;bottom:0;width:127px;height:110px}
+ .photo-six{right:2%;bottom:7%;width:104px;height:126px}
+ .collage-sticker{font-size:7px;padding:8px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .collage-photo{transition:none!important}
+ .pull-collage:hover .collage-photo{transform:none!important}
+}
